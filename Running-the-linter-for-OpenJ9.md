@@ -2,7 +2,7 @@ Please refer to Matthew's instructions. I followed that as closely as possible, 
 
 1. `git clone https://github.com/ibmruntimes/openj9-openjdk-jdk9.git`
 2. [Copy this Dockerfile using vim, nano, etc...](https://github.com/eclipse/openj9/blob/master/buildenv/docker/jdk8/x86_64/ubuntu16/Dockerfile)
-3. Build the Docker image: `docker build -t openj9 -f Dockerfile .`
+3. Build the Docker image: `docker build -t openj9build -f Dockerfile .`
 4. Run the docker image with the cloned repo in step 1 mounted: `docker run --rm -it  -v$PWD:/sandbox -v$HOME/open/jdk-9+181.openj9:/sdk openj9build  /bin/bash`
 5. `root@9280bacfa0b7:~# apt-get update`
 6. `root@9280bacfa0b7:~# apt-get install clang-3.8 llvm-3.8 libclang-3.8-dev llvm-3.8-dev`
