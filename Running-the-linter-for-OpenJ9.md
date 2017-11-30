@@ -11,7 +11,7 @@ Please refer to Matthew's instructions. I followed that as closely as possible, 
 9. `root@9280bacfa0b7:/sandbox/openj9-openjdk-jdk9/# bash ./configure --with-freemarker-jar=/root/freemarker.jar`
     * This does not succeed as configure cannot find Boot JDK, which I fixed by running `apt-get install openjdk-8-jdk`
 10. `root@9280bacfa0b7:/sandbox/openj9-openjdk-jdk9/# make images`
-11. The next step is to find where the linter.mk file is located. According to Matthew's demo, it should have been in `/build/linux-x86_64-normal-server-release/vm/tr.source/trj9`, but the structure seems to have changed, and it is now in `/build/linux-x86_64-normal-server-release/vm/compiler/trj9`
+11. The next step is to find where the linter.mk file is located. According to Matthew's demo, it should have been in `build/linux-x86_64-normal-server-release/vm/tr.source/trj9`, but the structure seems to have changed, and it is now in `build/linux-x86_64-normal-server-release/vm/compiler/trj9`
 12. Apply the patches shown in Matthew's document (in omr/tools/compiler/OMRChecker/test.py and create plugin.mk in the trj9 directory mentioned in the last step).
     * Note: Even if I go into the tools directory and build the plugin using clang-3.8, linter.mk builds it again anyway, and uses that .so file instead
 13. cd to `/build/linux-x86_64-normal-server-release/vm/compiler/trj9`
