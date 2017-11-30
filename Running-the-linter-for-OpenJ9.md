@@ -1,11 +1,28 @@
 Please refer to Matthew's instructions. I followed that as closely as possible, with a few modifications where needed.
 
-In this page, I walk through the steps I have taken to try to run the OMRChecker linter for OpenJ9. 
+1. `git clone https://github.com/ibmruntimes/openj9-openjdk-jdk9.git`
+2. [Copy this Dockerfile using vim, nano, etc...](https://github.com/eclipse/openj9/blob/master/buildenv/docker/jdk8/x86_64/ubuntu16/Dockerfile)
+3. Build the Docker image: `docker build -t openj9 -f Dockerfile .`
+4. Run the docker image with the cloned repo in step 1 mounted: `docker run --rm -it  -v$PWD:/sandbox -v$HOME/open/jdk-9+181.openj9:/sdk openj9build  /bin/bash`
+5. `root@9280bacfa0b7:~# apt-get update`
+6. `root@9280bacfa0b7:~# apt-get install clang-3.8 llvm-3.8 libclang-3.8-dev llvm-3.8-dev`
+7. `root@9280bacfa0b7:~# cd /sandbox/openj9-openjdk-jdk9/`
+8. `root@9280bacfa0b7:/sandbox/openj9-openjdk-jdk9/# bash ./get_source.sh`
+9. `root@9280bacfa0b7:/sandbox/openj9-openjdk-jdk9/# bash ./configure --with-freemarker-jar=/root/freemarker.jar`
+    * This does not succeed as configure cannot find Boot JDK, which I fixed by running `apt-get install openjdk-8-jdk`
+10. `root@9280bacfa0b7:/sandbox/openj9-openjdk-jdk9/# make images`
+11. The next step is to find where the linter.mk file is located. According to Matthew's demo, it should have been in `/build/linux-x86_64-normal-server-release/vm/tr.source/trj9`, but the structure seems to have changed, and it is now in `/build/linux-x86_64-normal-server-release/vm/compiler/trj9`
+12. Apply the patches shown in Matthew's document (in omr/tools/compiler/OMRChecker/test.py and create plugin.mk in the trj9 directory mentioned in the last step).
+    * Note: Even if I go into the tools directory and build the plugin using clang-3.8, linter.mk builds it again anyway, and uses that .so file instead
+13. cd to `/build/linux-x86_64-normal-server-release/vm/compiler/trj9`
+14. Set environment variables: `J9SRC=/sandbox/build/linux-x86_64-normal-server-release/vm/`  `OMRCHECKER_DIR=/sandbox/omr/tools/compiler/OMRChecker/` `LLVM_CONFIG=llvm-config-3.8` `CLANG=clang++-3.8` `CXX_PATH=clang++-3.8`
+15. Now, run the linter: `root@9280bacfa0b7:/sandbox/openj9-openjdk-jdk9/build/linux-x86_64-normal-server-release/vm/compiler/trj9# make -f linter.mk`
 
+### Running make -f linter.mk
 
-
+There are different issues I faced, and this is just the one that happens when I follow the steps above:
 ```
-make -f linter.mk
+root@9280bacfa0b7:/sandbox/openj9-openjdk-jdk9/build/linux-x86_64-normal-server-release/vm/compiler/trj9# make -f linter.mk
 ../../compiler/trj9/build/scripts/guess-platform.sh: 38: ../../compiler/trj9/build/scripts/guess-platform.sh: [[: not found
 ../../compiler/trj9/build/platform/common.mk:32: PLATFORM not set. Guessing 'amd64-linux64-gcc'
 clang++ -std=c++0x -w -fsyntax-only -ferror-limit=0  -Xclang -load -Xclang /sandbox/openj9-openjdk-jdk9/omr/tools/compiler/OMRChecker//OMRChecker.so -Xclang -add-plugin -Xclang omr-checker   -DBITVECTOR_BIT_NUMBERING_MSB -DUT_DIRECT_TRACE_REGISTRATION -DJ9_PROJECT_SPECIFIC -DJAVA_SPEC_VERSION=9 -DTR_HOST_X86 -DTR_HOST_64BIT -DBITVECTOR_64BIT -DLINUX -DTR_TARGET_X86 -DTR_TARGET_64BIT -DSUPPORTS_THREAD_LOCAL -D_LONG_LONG -DJ9HAMMER -I'/sandbox/openj9-openjdk-jdk9/build/linux-x86_64-normal-server-release/vm//omr/include_core' -I'/sandbox/openj9-openjdk-jdk9/build/linux-x86_64-normal-server-release/vm//omr/thread' -I'/sandbox/openj9-openjdk-jdk9/build/linux-x86_64-normal-server-release/vm//omr/gc/include' -I'../../compiler/trj9/x/amd64' -I'../../compiler/trj9/x' -I'../../compiler/trj9' -I'../../compiler' -I'../../omr/compiler/x/amd64' -I'../../omr/compiler/x' -I'../../omr/compiler' -I'../../omr' -I'../..' -I'/sandbox/openj9-openjdk-jdk9/build/linux-x86_64-normal-server-release/vm//codert_vm' -I'/sandbox/openj9-openjdk-jdk9/build/linux-x86_64-normal-server-release/vm//gc_include' -I'/sandbox/openj9-openjdk-jdk9/build/linux-x86_64-normal-server-release/vm//include' -I'/sandbox/openj9-openjdk-jdk9/build/linux-x86_64-normal-server-release/vm//gc_glue_java' -I'/sandbox/openj9-openjdk-jdk9/build/linux-x86_64-normal-server-release/vm//jit_vm' -I'/sandbox/openj9-openjdk-jdk9/build/linux-x86_64-normal-server-release/vm//nls' -I'/sandbox/openj9-openjdk-jdk9/build/linux-x86_64-normal-server-release/vm//oti' -I'/sandbox/openj9-openjdk-jdk9/build/linux-x86_64-normal-server-release/vm//util' -o ../../compiler/trj9/env/annotations/AnnotationBase.cpp.linted -c ../../compiler/trj9/env/annotations/AnnotationBase.cpp
