@@ -2,7 +2,7 @@
 2. [Copy/download this Dockerfile](https://github.com/eclipse/openj9/blob/master/buildenv/docker/jdk9/x86_64/ubuntu16/Dockerfile)
 3. Build the Docker image: `docker build -t openj9build -f Dockerfile .`
 4. Run the docker image with the cloned repo in step 1 mounted: `docker run --rm -it  -v$PWD:/sandbox -v$HOME/open/jdk-9+181.openj9:/sdk openj9build  /bin/bash`
-5. The Dockerfile is not set up to install llvm and clang that is required for OMRChecker. Therefore, run the following command to get what is required: `apt-get update && apt-get install clang-3.8 llvm-3.8 libclang-3.8-dev llvm-3.8-dev`
+5. The Dockerfile is not set up to install llvm and clang packages that are required for OMRChecker. Therefore, run the following command to get what is required: `apt-get update && apt-get install clang-3.8 llvm-3.8 libclang-3.8-dev llvm-3.8-dev`
 7. `root@9280bacfa0b7:~# cd /sandbox/openj9-openjdk-jdk9/`
 8. `root@9280bacfa0b7:/sandbox/openj9-openjdk-jdk9/# bash ./get_source.sh`
 9. `root@9280bacfa0b7:/sandbox/openj9-openjdk-jdk9/# bash ./configure --with-freemarker-jar=/root/freemarker.jar`
