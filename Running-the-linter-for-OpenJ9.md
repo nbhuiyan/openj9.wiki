@@ -8,7 +8,7 @@
 9. `root@9280bacfa0b7:/sandbox/openj9-openjdk-jdk9/# bash ./configure --with-freemarker-jar=/root/freemarker.jar`
 10. `root@9280bacfa0b7:/sandbox/openj9-openjdk-jdk9/# make images`
 11. The next step is to find where the linter.mk file is located under `build/`. It should be in `build/linux-x86_64-normal-server-release/vm/compiler/trj9`
-12. In `openj9-openjdk-jdk9/omr/tools/compiler/OMRChecker/` modify the variable `base` in the constructor for `class OMRChecker` such that it looks like this:
+12. In `openj9-openjdk-jdk9/omr/tools/compiler/OMRChecker/test.py` modify the variable `base` in the constructor for `class OMRChecker` such that it looks like this:
 ```python
 class OMRChecker(tool.Tool):
    '''A wrapper providing an interface for interacting with OMRChecker.'''
