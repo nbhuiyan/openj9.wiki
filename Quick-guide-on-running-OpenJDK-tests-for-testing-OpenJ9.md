@@ -5,7 +5,7 @@ Assuming you just built OpenJDK with OpenJ9...
 Ensure you have the following prerequisites: [source](https://github.com/eclipse/openj9/blob/master/test/docs/Prerequisites.md)
 * ant 1.7.1 or above with ant-contrib.jar
 * make 3.81 or above (recommend make 4.1 or above on windows)
-* perl 5.10.1 or above with JSON and Text::CSV module installed
+* perl 5.10.1 or above with JSON and Text::CSV module installed (on Ubuntu 18.04: `apt-get install perl libjson-perl libtext-csv-perl`)
 * curl 7.20.0 or above (needs -J/--remote-header-name support)
 
 
