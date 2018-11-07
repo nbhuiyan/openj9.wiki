@@ -13,7 +13,7 @@ Ensure you have the following prerequisites: [source](https://github.com/eclipse
 
 1. Clone the test repo somewhere: `git clone https://github.com/AdoptOpenJDK/openjdk-tests.git`
 2. `cd openjdk-tests`
-3. `sh get.sh --testdir $PWD --platform x64_linux --jdk_impl openj9`
+3. `./get.sh --testdir $PWD --platform x64_linux --jdk_impl openj9`
     1. Note: Other valid platform options: `x64_linux` | `x64_mac` | `s390x_linux` | `ppc64le_linux` | `aarch64_linux` | `ppc64_aix`
 4. `cd TestConfig`
 5. Set necessary environment variables (assuming your OpenJ9-JDK repo was cloned in your home directory, and you are using JDK9):
