@@ -22,12 +22,13 @@ Ensure you have the following prerequisites: [source](https://github.com/eclipse
     3. `JDK_IMPL=openj9`
     4. `export SPEC=linux_x86-64_cmprssptrs` (default SPEC for x86-64 Linux openj9 builds)
     5. optional: `export BUILD_LIST=functional` to restrict to functional test group only. By default, all test groups are enabled. Other options include `system`, `openjdk`, `external`, `perf`, `jck`. You can specify multiple options using commas (eg BUILD_LIST=functional,system,...)
-6. `make compile`
-7. Now you are ready to execute the tests. There are 2 levels of tests: `sanity` and `extended`. Every test target needs to be prepended with an underscore. Here are some ways of executing the tests:
+6. `make -f run_configure.mk`
+7. `make compile`
+8. Now you are ready to execute the tests. There are 2 levels of tests: `sanity` and `extended`. Every test target needs to be prepended with an underscore. Here are some ways of executing the tests:
     1. To run all sanity level tests in all enabled groups: `make _sanity`
     2. To run all sanity/extended level tests in `functional` group: `make _functional`
     3. To run all extended level tests in `functional` group: `make _extended.functional`
     4. To run a specific test: `make _<test_name>`
     5. To run tests in a specific directory: `make -C ../functional/JIT_Test/ -f autoGen.mk _sanity`
-8. If any test targets fail, `failed.mk` will be generated. This gives you the opportunity to try and fix the issue in OpenJ9, rebuilding the images, and rerunning the failing tests using `make _failed`.
+9. If any test targets fail, `failed.mk` will be generated. This gives you the opportunity to try and fix the issue in OpenJ9, rebuilding the images, and rerunning the failing tests using `make _failed`.
 
